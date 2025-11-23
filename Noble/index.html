@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Noble King Enterprise - Professional Inventory Management System</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Professional inventory management system for Noble King Enterprise. Track products, manage sales, and monitor stock levels with real-time analytics.">
+    <meta name="keywords" content="inventory management, stock tracking, sales management, business analytics">
+    <meta name="author" content="Noble King Enterprise">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Noble King Enterprise - Inventory Management">
+    <meta property="og:description" content="Professional inventory management system with real-time analytics">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="logo.png">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Noble King Enterprise - Inventory Management">
+    <meta name="twitter:description" content="Professional inventory management system with real-time analytics">
+    <meta name="twitter:image" content="logo.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="msapplication-TileColor" content="#3b82f6">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Identity Services -->
+    <meta name="google-client-id" content="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="script.js" as="script">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <style>
+    @media (max-width: 480px) {
+      .enhanced-profile-modal-content { max-width: 100vw; width: 100%; margin: 0; border-radius: 0; }
+      .enhanced-profile-content { padding: var(--space-4); overflow-wrap: anywhere; word-break: break-word; }
+      .profile-hero { grid-template-columns: 1fr; text-align: left; padding: var(--space-4); }
+      .profile-info-section, .profile-contact-info, .profile-badges { overflow-wrap: anywhere; word-break: break-word; }
+      .contact-item span, #profile-email, #profile-phone { display: block; white-space: normal; }
+    }
+    </style>
+    <style>
+    #back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      display: none;
+    }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="page-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Loading Noble King Enterprise...</div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- Back to Top (Manager only) -->
+    <button id="back-to-top" class="btn btn-primary" data-roles="manager" aria-label="Back to top">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 3L3 8M8 3L13 8M8 3V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Top
+    </button>
+
+    <!-- Header -->
+    <header id="main-header" role="banner">
+        <div class="container">
+            <div class="header-content" style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="brand" style="display: flex; align-items: center;">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="brand-text" style="margin-left: 8px;">
+                        <h1>Noble King Enterprise</h1>
+                        <p class="subtitle">Professional Inventory Management</p>
+                    </div>
+                </div>
+                <div class="header-actions" style="display: flex; align-items: center;">
+                    <!-- Login Button (shown when not logged in) -->
+                    <button class="btn btn-primary" id="login-btn" type="button" aria-label="Sign in to your account">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 8C10.21 8 12 6.21 12 4C12 1.79 10.21 0 8 0C5.79 0 4 1.79 4 4C4 6.21 5.79 8 8 8ZM8 10C5.33 10 0 11.34 0 14V16H16V14C16 11.34 10.67 10 8 10Z" fill="currentColor"/>
+                        </svg>
+                        Sign In
+                    </button>
+                    
+
+                    <!-- User Dropdown (shown when logged in) -->
+                    <div class="user-dropdown" id="user-dropdown" style="display: none;">
+                        <button class="user-dropdown-trigger" id="user-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                            <div class="user-avatar" id="user-avatar-dropdown">
+                                <img id="user-avatar-dropdown-img" class="user-avatar-img" style="display: none;" alt="Profile Picture">
+                                <svg id="user-avatar-dropdown-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="user-info">
+                                <span class="user-name" id="user-name">Manager</span>
+                                <span class="user-role" id="user-role">Administrator</span>
+                            </div>
+                            <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        
+                        <div class="user-dropdown-menu" id="user-dropdown-menu" role="menu">
+                            <div class="dropdown-header">
+                                <div class="dropdown-user-info">
+                                    <span class="dropdown-user-name" id="dropdown-user-name">Manager</span>
+                                    <span class="dropdown-user-role" id="dropdown-user-role">Administrator</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item" id="view-profile-btn" role="menuitem">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                View Profile
+                            </button>
+                            <button class="dropdown-item" id="view-attendants-btn" role="menuitem" style="display: none;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M23 21V19C23 18.1645 22.7155 17.3541 22.2094 16.6977C21.7033 16.0414 20.9999 15.5759 20.2 15.3805" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 3.13C16.8003 3.32548 17.5037 3.79099 18.0098 4.44732C18.5159 5.10364 18.8002 5.91405 18.8002 6.75C18.8002 7.58595 18.5159 8.39636 18.0098 9.05268C17.5037 9.70901 16.8003 10.1745 16 10.37" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                View Attendants
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item theme-toggle-item" role="menuitem">
+                                <div class="flex items-center gap-3">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                    <span>Theme</span>
+                                </div>
+                                <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to light theme">
+                                    <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"></circle><line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2"></line><line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2"></line><line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2"></line><line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2"></line></svg>
+                                    <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                                </button>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item text-red" id="logout-btn" role="menuitem">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <polyline points="16,17 21,12 16,7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container" id="main-content" hidden role="main">
+        
+        <!-- Dashboard Section -->
+        <section class="card" data-roles="manager" aria-labelledby="dashboard-title">
+            <div class="card-header">
+                <h2 class="card-title" id="dashboard-title">
+                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 20V10M18 20V4M6 20V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Sales Dashboard
+                </h2>
+            </div>
+            <div class="dashboard-kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="color: var(--success);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-today-revenue">GHS 0.00</span>
+                        <span class="kpi-label">Today's Revenue</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="color: var(--primary-500);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 7V3M16 7V3M3 11H21M5 21H19C20.1046 21 21 20.1046 21 19V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V19C3 20.1046 3.89543 21 5 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-7day-revenue">GHS 0.00</span>
+                        <span class="kpi-label">This Week's Revenue</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="color: var(--warning);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 8V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-outstanding-debts">GHS 0.00</span>
+                        <span class="kpi-label">Outstanding Debts</span>
+                    </div>
+                </div>
+                <div class="kpi-card clickable" id="top-debtor-card">
+                    <div class="kpi-icon" style="color: var(--info);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 0 1 16 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-top-debtor">--</span>
+                        <span class="kpi-label">Top Debtor (Click to view all)</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="color: var(--success);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-weekly-best-seller">--</span>
+                        <span class="kpi-label">Weekly Best Seller</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="color: var(--info);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.3 15.7 4.6 16.5 5.1 16.5H17M17 13V17C17 18.1 16.1 19 15 19C13.9 19 13 18.1 13 17C13 15.9 13.9 15 15 15C16.1 15 17 15.9 17 17ZM9 19C10.1 19 11 18.1 11 17C11 15.9 10.1 15 9 15C7.9 15 7 15.9 7 17C7 18.1 7.9 19 9 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi-today-sales-count">0</span>
+                        <span class="kpi-label">Today's Sales</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Product Management Section -->
+        <section class="card" data-roles="manager" aria-labelledby="product-management-title">
+            <div class="card-header">
+                <h2 class="card-title" id="product-management-title">
+                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Product Management
+                </h2>
+            </div>
+            
+            <form id="product-form" class="auth-form" autocomplete="off" novalidate>
+                <input type="hidden" id="product-id" name="productId">
+                
+                <div class="form-grid">
+                    <div class="form-group form-group-inline">
+                        <div class="form-group-half">
+                            <label class="form-label" for="product-name">Product Name</label>
+                            <div class="input-with-icon autocomplete-container">
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 3H13L12 8H4L3 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4 8V12H12V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input 
+                                    id="product-name" 
+                                    name="productName"
+                                    type="text" 
+                                    class="form-input" 
+                                    placeholder="e.g., Premium Rice 5kg"
+                                    required 
+                                    aria-describedby="product-name-help"
+                                    autocomplete="off"
+                                >
+                                <div class="autocomplete-dropdown" id="product-name-autocomplete"></div>
+                            </div>
+                            <small id="product-name-help" class="form-help">Enter a descriptive product name</small>
+                        </div>
+
+                        <div class="form-group-half">
+                            <label class="form-label" for="product-model">Model Number</label>
+                            <div class="input-with-icon">
+                                <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10 3H6C5.44772 3 5 3.44772 5 4V12C5 12.5523 5.44772 13 6 13H10C10.5523 13 11 12.5523 11 12V4C11 3.44772 10.5523 3 10 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input 
+                                    id="product-model"
+                                    name="productModel"
+                                    type="text" 
+                                    class="form-input" 
+                                    placeholder="e.g., A-520"
+                                    aria-describedby="product-model-help"
+                                >
+                            </div>
+                            <small id="product-model-help" class="form-help">Enter the product's model number (optional)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="product-group">Group</label>
+                        <div class="input-with-icon">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2H4C3.44772 2 3 2.44772 3 3V13C3 13.5523 3.44772 14 4 14H12C12.5523 14 13 13.5523 13 13V3C13 2.44772 12.5523 2 12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6 6H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M6 8H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M6 10H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <input list="product-group-list" id="product-group-input" name="productGroup" type="text" class="form-input" placeholder="e.g., Electronics, Clothing, Food" aria-describedby="product-group-help" autocomplete="off">
+    <datalist id="product-group-list"></datalist>
+                        </div>
+                        <small id="product-group-help" class="form-help">Group products together in inventory (optional)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="product-price">Price (GHS)</label>
+                        <div class="input-with-icon">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 1V15M5 4H9.5C10.3284 4 11 4.67157 11 5.5C11 6.32843 10.3284 7 9.5 7H5M5 7H10.5C11.3284 7 12 7.67157 12 8.5C12 9.32843 11.3284 10 10.5 10H5M5 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <input 
+                                id="product-price" 
+                                name="productPrice"
+                                type="number" 
+                                class="form-input" 
+                                min="0" 
+                                step="0.01" 
+                                placeholder="0.00"
+                                required
+                                aria-describedby="product-price-help"
+                            >
+                        </div>
+                        <small id="product-price-help" class="form-help">Price in Ghana Cedis</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="shop-quantity">Shop Quantity</label>
+                        <div class="input-with-icon">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 3H14L13 8H3L2 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3 8V13H13V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <input 
+                                id="shop-quantity" 
+                                name="shopQuantity"
+                                type="number" 
+                                class="form-input" 
+                                min="0" 
+                                step="1" 
+                                placeholder="0"
+                                required
+                                aria-describedby="shop-quantity-help"
+                            >
+                        </div>
+                        <small id="shop-quantity-help" class="form-help">Items available in shop</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="warehouse-quantity">Warehouse Quantity</label>
+                        <div class="input-with-icon">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 6L8 2L15 6V14C15 14.5523 14.5523 15 14 15H2C1.44772 15 1 14.5523 1 14V6Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6 15V9H10V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <input 
+                                id="warehouse-quantity" 
+                                name="warehouseQuantity"
+                                type="number" 
+                                class="form-input" 
+                                min="0" 
+                                step="1" 
+                                placeholder="0"
+                                required
+                                aria-describedby="warehouse-quantity-help"
+                            >
+                        </div>
+                        <small id="warehouse-quantity-help" class="form-help">Items in warehouse storage</small>
+                    </div>
+                </div>
+                
+                <div class="flex gap-3" style="margin-top: var(--space-6);">
+                    <button type="submit" class="btn btn-primary" id="save-product-btn">
+                        <span class="btn-text">Add Product</span>
+                        <div class="btn-spinner" style="display: none;"></div>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="reset-product-btn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 4V10C1 11.6569 2.34315 13 4 13H12C13.6569 13 15 11.6569 15 10V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6 1H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Clear Form
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Sales Management Section -->
+        <section class="card" data-roles="manager,attendant" aria-labelledby="sales-management-title">
+            <div class="card-header">
+                <h2 class="card-title" id="sales-management-title">
+                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.3 15.7 4.6 16.5 5.1 16.5H17M17 13V17C17 18.1 16.1 19 15 19C13.9 19 13 18.1 13 17C13 15.9 13.9 15 15 15C16.1 15 17 15.9 17 17ZM9 19C10.1 19 11 18.1 11 17C11 15.9 10.1 15 9 15C7.9 15 7 15.9 7 17C7 18.1 7.9 19 9 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Sales Management
+                </h2>
+            </div>
+            
+            <form id="sales-form" class="auth-form" autocomplete="off" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="sale-date">Select Date</label>
+                        <div class="flex gap-2">
+                            <button type="button" class="btn btn-sm btn-secondary" id="sale-prev-day" aria-label="Previous day">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <input 
+                                id="sale-date" 
+                                name="saleDate"
+                                type="date" 
+                                class="form-input" 
+                                required
+                                aria-describedby="sale-date-help"
+                            >
+                            <button type="button" class="btn btn-sm btn-secondary" id="sale-next-day" aria-label="Next day">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-secondary" id="export-sales-pdf-btn" aria-label="Export sales for selected date to PDF">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 10V12.6667C14 13.4031 13.4031 14 12.6667 14H3.33333C2.59695 14 2 13.4031 2 12.6667V10M8 10V2M8 2L5 5M8 2L11 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                Export PDF
+                            </button>
+                        </div>
+                        <small id="sale-date-help" class="form-help">Select any date to view sales history or record new sales</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="sale-model-input">Product Model</label>
+                        <div class="input-with-icon" style="position: relative;">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 3H6C5.44772 3 5 3.44772 5 4V12C5 12.5523 5.44772 13 6 13H10C10.5523 13 11 12.5523 11 12V4C11 3.44772 10.5523 3 10 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <input 
+                                id="sale-model-input" 
+                                name="saleModelInput"
+                                type="text" 
+                                class="form-input" 
+                                placeholder="Type model name to search..."
+                                required
+                                autocomplete="off"
+                                aria-describedby="sale-model-help"
+                                aria-expanded="false"
+                                aria-haspopup="listbox"
+                                role="combobox"
+                            >
+                            <div id="sale-model-suggestions" class="suggestions" hidden role="listbox" aria-label="Model suggestions"></div>
+                        </div>
+                        <small id="sale-model-help" class="form-help">Type model name to auto-fill product details</small>
+                    </div>
+                    
+                    <div id="sale-product-info" class="product-info" aria-live="polite"></div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="sale-quantity">Quantity Sold</label>
+                        <div class="input-with-icon">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 1V15M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <input 
+                                id="sale-quantity" 
+                                name="saleQuantity"
+                                type="number" 
+                                class="form-input" 
+                                min="1" 
+                                step="1" 
+                                placeholder="1"
+                                required
+                                aria-describedby="sale-quantity-help"
+                            >
+                        </div>
+                        <small id="sale-quantity-help" class="form-help">Number of items sold</small>
+                    </div>
+                    
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="sale-client">Client Name</label>
+                        <div class="input-with-icon">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 8A3 3 0 1 0 8 2A3 3 0 0 0 8 8Z" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M2 14C2 11.7909 3.79086 10 6 10H10C12.2091 10 14 11.7909 14 14" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            <input id="sale-client" name="saleClient" type="text" class="form-input" placeholder="e.g., John Doe" aria-describedby="sale-client-help">
+                        </div>
+                        <small id="sale-client-help" class="form-help">Customer's name (optional) - will be auto-numbered</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="sale-client-phone">Client Phone</label>
+                        <div class="input-with-icon">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3a.678.678 0 0 0-.063.95l.436.436a.678.678 0 0 0 .95.063l1.034-.8a.678.678 0 0 0 .063-.95L3.654 1.328zM1.884.511a1.69 1.69 0 0 1 2.438 0l.9 1.1a1.69 1.69 0 0 1 0 2.438l-.9 1.1a1.69 1.69 0 0 1-2.438 0l-.9-1.1a1.69 1.69 0 0 1 0-2.438l.9-1.1z" fill="currentColor"/>
+                                <path d="M5.523 6.264a1.665 1.665 0 0 1-.066-.2A3.162 3.162 0 0 1 6.667 3.5c.936 0 1.791.381 2.4 1.006a.285.285 0 0 1 .02.022L7.73 6.783a.964.964 0 0 1-1.207.02.285.285 0 0 1-.02-.022L5.523 6.264z" fill="currentColor"/>
+                            </svg>
+                            <input id="sale-client-phone" name="saleClientPhone" type="tel" class="form-input" placeholder="e.g., +233 24 123 4567" aria-describedby="sale-client-phone-help">
+                        </div>
+                        <small id="sale-client-phone-help" class="form-help">Customer's phone number (optional)</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Payment Status</label>
+                        <div class="payment-options">
+                            <div class="payment-option">
+                                <input type="radio" id="payment-full" name="paymentStatus" value="full" checked>
+                                <label for="payment-full" class="payment-label">
+                                    <span class="payment-icon">✅</span>
+                                    <span class="payment-text">Paid in Full</span>
+                                </label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" id="payment-partial" name="paymentStatus" value="partial">
+                                <label for="payment-partial" class="payment-label">
+                                    <span class="payment-icon">💰</span>
+                                    <span class="payment-text">Partial Payment</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" id="amount-paid-group">
+                        <label class="form-label" for="sale-amount-paid">Amount Paid (GHS)</label>
+                        <div class="input-with-icon">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 1V15M5 4H9.5C10.3284 4 11 4.67157 11 5.5C11 6.32843 10.3284 7 9.5 7H5M5 7H10.5C11.3284 7 12 7.67157 12 8.5C12 9.32843 11.3284 10 10.5 10H5M5 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <input id="sale-amount-paid" name="saleAmountPaid" type="number" class="form-input" min="0" step="0.01" placeholder="0.00" aria-describedby="sale-amount-paid-help">
+                        </div>
+                        <small id="sale-amount-paid-help" class="form-help">Enter payment amount (auto-filled for full payment)</small>
+                    </div>
+                </div>
+                
+                <!-- Items List Section -->
+                <div class="shopping-cart-section" id="shopping-cart-section" style="display: none;">
+                    <div class="cart-header">
+                        <h3 class="cart-title">Items List</h3>
+                        <div class="cart-total">
+                            <span class="cart-total-label">Total:</span>
+                            <span class="cart-total-amount" id="cart-total-amount">GHS 0.00</span>
+                        </div>
+                    </div>
+                    <div class="cart-items" id="cart-items">
+                        <!-- Items will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="flex gap-3" style="margin-top: var(--space-6);">
+                    <button type="button" class="btn btn-primary" id="add-to-cart-btn">
+                        <span class="btn-text">Add to List</span>
+                    </button>
+                    <button type="button" class="btn btn-success" id="record-sale-btn" style="display: none;">
+                        <span class="btn-text">Record Sale</span>
+                    </button>
+                    <button type="button" class="btn btn-danger" id="clear-cart-btn" style="display: none;">
+                        Clear List
+                    </button>
+                </div>
+            </form>
+
+            <!-- Sales Table -->
+            <div class="table-container" style="margin-top: var(--space-6);">
+                <div class="table-wrapper">
+                    <table class="table" id="sales-table" role="table" aria-label="Daily sales records">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="sortable" data-sort="time">Time</th>
+                            <th scope="col" class="sortable" data-sort="product">Product</th>
+                            <th scope="col" class="text-right sortable" data-sort="quantity">Quantity</th>
+                            <th scope="col" class="text-right sortable" data-sort="total">Total</th>
+                            <th scope="col" class="sortable" data-sort="client">Client</th>
+                            <th scope="col" class="no-print">Actions</th>
+                        </tr>
+                    </thead>
+                        <tbody id="sales-table-body">
+                            <!-- Sales records will be inserted here -->
+                        </tbody>
+                    <tfoot>
+                        <tr>
+                                <td colspan="8" id="sales-summary" class="text-center">
+                                    <!-- Sales summary will be inserted here -->
+                                </td>
+                        </tr>
+                    </tfoot>
+                </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transfer Management Section -->
+        <section class="card" data-roles="manager" aria-labelledby="transfer-management-title">
+            <div class="card-header">
+                <h2 class="card-title" id="transfer-management-title">
+                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17 8L21 12L17 16M3 12H21M3 6L7 2L3 6ZM3 18L7 22L3 18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Warehouse to Shop Transfer
+                </h2>
+            </div>
+            
+            <form id="transfer-form" class="auth-form" autocomplete="off" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="transfer-date">Select Date</label>
+                        <div class="flex gap-2">
+                            <button type="button" class="btn btn-sm btn-secondary" id="transfer-prev-day" aria-label="Previous day">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <input 
+                                id="transfer-date" 
+                                name="transferDate"
+                                type="date" 
+                                class="form-input" 
+                                required
+                                aria-describedby="transfer-date-help"
+                            >
+                            <button type="button" class="btn btn-sm btn-secondary" id="transfer-next-day" aria-label="Next day">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-secondary" id="export-transfer-pdf-btn" aria-label="Export transfers for selected date to PDF">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 10V12.6667C14 13.4031 13.4031 14 12.6667 14H3.33333C2.59695 14 2 13.4031 2 12.6667V10M8 10V2M8 2L5 5M8 2L11 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                Export PDF
+                            </button>
+                        </div>
+                        <small id="transfer-date-help" class="form-help">Select any date to view transfer history or record new transfers</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="transfer-product">Product</label>
+                        <div class="input-with-icon" style="position: relative;">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.5 6.5C11.5 9.26142 9.26142 11.5 6.5 11.5C3.73858 11.5 1.5 9.26142 1.5 6.5C1.5 3.73858 3.73858 1.5 6.5 1.5C9.26142 1.5 11.5 3.73858 11.5 6.5Z" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M14.5 14.5L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <input 
+                                id="transfer-product" 
+                                name="transferProduct"
+                                type="text" 
+                                class="form-input" 
+                                placeholder="Search for product..."
+                                required
+                                autocomplete="off"
+                                aria-describedby="transfer-product-help"
+                                aria-expanded="false"
+                                aria-haspopup="listbox"
+                                role="combobox"
+                            >
+                            <div id="transfer-suggestions" class="suggestions" hidden role="listbox" aria-label="Product suggestions"></div>
+                        </div>
+                        <small id="transfer-product-help" class="form-help">Type to search for products</small>
+                        <div id="transfer-product-info" class="product-info" aria-live="polite"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="transfer-quantity">Transfer Quantity</label>
+                        <div class="input-with-icon">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 1V15M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <input 
+                                id="transfer-quantity" 
+                                name="transferQuantity"
+                                type="number" 
+                                class="form-input" 
+                                min="1" 
+                                step="1" 
+                                placeholder="1"
+                                required
+                                aria-describedby="transfer-quantity-help"
+                            >
+                        </div>
+                        <small id="transfer-quantity-help" class="form-help">Number of items to transfer</small>
+                    </div>
+                </div>
+                
+                <div class="flex gap-3" style="margin-top: var(--space-6);">
+                    <button type="submit" class="btn btn-primary" id="record-transfer-btn">
+                        <span class="btn-text">Record Transfer</span>
+                        <div class="btn-spinner" style="display: none;"></div>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Transfer Table -->
+            <div class="table-container" style="margin-top: var(--space-6);">
+                <div class="table-wrapper">
+                    <table class="table" id="transfers-table" role="table" aria-label="Daily transfer records">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="sortable" data-sort="time">Time</th>
+                            <th scope="col" class="sortable" data-sort="product">Product</th>
+                            <th scope="col" class="text-right sortable" data-sort="quantity">Quantity</th>
+                            <th scope="col" class="no-print">Actions</th>
+                        </tr>
+                    </thead>
+                        <tbody id="transfers-table-body">
+                            <!-- Transfer records will be inserted here -->
+                        </tbody>
+                    <tfoot>
+                        <tr>
+                                <td colspan="5" id="transfers-summary" class="text-center">
+                                    <!-- Transfer summary will be inserted here -->
+                                </td>
+                        </tr>
+                    </tfoot>
+                </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory Overview Section -->
+        <section class="card" data-roles="manager" aria-labelledby="inventory-overview-title">
+            <div class="card-header">
+                <h2 class="card-title" id="inventory-overview-title">
+                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11H15M9 15H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17ZM17 21V11H13V7H7V19H17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Inventory Overview
+                </h2>
+                <div class="flex gap-3">
+                    <button class="btn btn-secondary" id="export-data-btn" aria-label="Export inventory data">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 10V12.6667C14 13.4031 13.4031 14 12.6667 14H3.33333C2.59695 14 2 13.4031 2 12.6667V10M8 10V2M8 2L5 5M8 2L11 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Export
+                    </button>
+                    <button class="btn btn-secondary" id="import-data-btn" aria-label="Import inventory data">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 6V3.33333C14 2.59695 13.4031 2 12.6667 2H3.33333C2.59695 2 2 2.59695 2 3.33333V6M8 6V14M8 14L5 11M8 14L11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Import
+                    </button>
+                    <input type="file" id="import-file-input" accept="application/json" hidden aria-label="Select file to import">
+                </div>
+            </div>
+            
+            <!-- Search and Filter Controls -->
+            <div class="flex gap-4 mb-6" style="margin-bottom: var(--space-6); position: relative;">
+                <div class="input-with-icon" style="flex: 1; position: relative;">
+                    <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.5 6.5C11.5 9.26142 9.26142 11.5 6.5 11.5C3.73858 11.5 1.5 9.26142 1.5 6.5C1.5 3.73858 3.73858 1.5 6.5 1.5C9.26142 1.5 11.5 3.73858 11.5 6.5Z" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M14.5 14.5L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <input 
+                        id="search-products" 
+                        type="text" 
+                        class="form-input" 
+                        placeholder="Search products by name..."
+                        aria-label="Search products"
+                        autocomplete="off"
+                    >
+                    <div id="inventory-search-suggestions" class="suggestions" hidden></div>
+                </div>
+                <label class="flex items-center gap-2" style="white-space: nowrap;">
+                    <input type="checkbox" id="in-stock-filter" class="form-checkbox">
+                    <span class="form-label mb-0">In Stock Only</span>
+                </label>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-container">
+                <div class="table-wrapper">
+                        <table class="table" id="products-table" role="table" aria-label="Product inventory">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="sortable" data-sort="name">Product Name</th>
+                                <th scope="col" class="text-right sortable" data-sort="price">Price (GHS)</th>
+                                <th scope="col" class="text-right sortable" data-sort="shopStock">Shop Stock</th>
+                                <th scope="col" class="text-right sortable" data-sort="warehouseStock">Warehouse Stock</th>
+                                <th scope="col" class="sortable" data-sort="lastUpdated">Last Updated</th>
+                                <th scope="col" class="no-print">Actions</th>
+                            </tr>
+                        </thead>
+                            <tbody id="products-table-body">
+                                <!-- Product rows will be inserted here -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                    <!-- Table has 6 columns so footer should span 6 -->
+                                    <td colspan="6" id="products-summary" class="text-center">
+                                        <!-- Products summary will be inserted here -->
+                                    </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    </div>
+                </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="container" id="footer-content" hidden role="contentinfo">
+        <div class="flex justify-between items-center" style="padding: var(--space-6) 0; border-top: 1px solid var(--border-primary); margin-top: var(--space-8);">
+            <div class="flex flex-col gap-2">
+                <span class="text-sm text-secondary">Local Storage • Data saved in your browser</span>
+                <span id="last-saved-info" class="text-xs text-tertiary"></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <img src="logo.png" alt="MadeByChris Studio Logo" class="footer-logo dark-logo w-32 h-32 rounded-lg" style="width: 130px !important; height: 130px !important; max-width: 130px !important; max-height: 130px !important; object-fit: contain;">
+                <img src="logo2.png" alt="MadeByChris Studio Logo" class="footer-logo light-logo w-32 h-32 rounded-lg" style="width: 130px !important; height: 130px !important; max-width: 130px !important; max-height: 130px !important; object-fit: contain;">
+                <div class="text-right">
+                    <p class="text-sm font-semibold text-primary">MadeByChris Studio</p>
+                    <p class="text-xs text-tertiary">Professional Development</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Attendants Modal -->
+    <div class="modal" id="attendants-modal" role="dialog" aria-labelledby="attendants-modal-title" aria-hidden="true">
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-content enhanced-attendants-modal-content">
+            <div class="modal-header enhanced-attendants-modal-header">
+                <div class="attendants-header-content">
+                    <div class="attendants-header-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M23 21V19C23 18.1645 22.7155 17.3541 22.2094 16.6977C21.7033 16.0414 20.9999 15.5759 20.2 15.3805" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 3.13C16.8003 3.32548 17.5037 3.79099 18.0098 4.44732C18.5159 5.10364 18.8002 5.91405 18.8002 6.75C18.8002 7.58595 18.5159 8.39636 18.0098 9.05268C17.5037 9.70901 16.8003 10.1745 16 10.37" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="attendants-header-text">
+                        <h2 id="attendants-modal-title">Shop Attendants</h2>
+                        <p class="attendants-subtitle">Manage your team members</p>
+                    </div>
+                </div>
+                <button class="modal-close" id="attendants-modal-close" aria-label="Close attendants modal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body enhanced-attendants-modal-body">
+                <div class="attendants-stats" id="attendants-stats">
+                    <div class="attendants-stat-card">
+                        <div class="attendants-stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="attendants-stat-info">
+                            <span class="attendants-stat-value" id="total-attendants">0</span>
+                            <span class="attendants-stat-label">Total Attendants</span>
+                        </div>
+                    </div>
+                    <div class="attendants-stat-card">
+                        <div class="attendants-stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="attendants-stat-info">
+                            <span class="attendants-stat-value" id="recent-attendants">0</span>
+                            <span class="attendants-stat-label">This Month</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="attendants-content">
+                    <div class="attendants-section-header">
+                        <h3 class="attendants-section-title">Team Members</h3>
+                        <div class="attendants-actions">
+                            <button class="btn btn-sm btn-secondary" id="refresh-attendants-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polyline points="23,4 23,10 17,10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <polyline points="1,20 1,14 7,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M20.49 9C19.9828 7.56678 19.1209 6.28392 17.9845 5.27304C16.8482 4.26216 15.4745 3.55682 13.9917 3.21834C12.5089 2.87986 10.9652 2.91902 9.50481 3.33228C8.04437 3.74554 6.71475 4.52152 5.64 5.58L1 10M23 14L18.36 18.42C17.2853 19.4785 15.9556 20.2545 14.4952 20.6677C13.0348 21.0810 11.4911 21.1201 10.0083 20.7817C8.52547 20.4432 7.1518 19.7378 6.01547 18.727C4.87913 17.7161 4.01717 16.4332 3.51 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="attendants-list" id="attendants-list">
+                        <!-- Attendants will be loaded here -->
+                    </div>
+                    
+                    <div class="enhanced-empty-state" id="attendants-empty-state" style="display: none;">
+                        <div class="empty-state-icon">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M23 21V19C23 18.1645 22.7155 17.3541 22.2094 16.6977C21.7033 16.0414 20.9999 15.5759 20.2 15.3805" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 3.13C16.8003 3.32548 17.5037 3.79099 18.0098 4.44732C18.5159 5.10364 18.8002 5.91405 18.8002 6.75C18.8002 7.58595 18.5159 8.39636 18.0098 9.05268C17.5037 9.70901 16.8003 10.1745 16 10.37" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="empty-state-content">
+                            <h3 class="empty-state-title">No Shop Attendants Yet</h3>
+                            <p class="empty-state-description">No registered shop attendant accounts found. New attendants will appear here once they register.</p>
+                            <div class="empty-state-actions">
+                                <button class="btn btn-primary btn-sm" onclick="Auth.generateInviteLink()">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21L12 19L16 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Invite Attendants
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Debtors Modal -->
+    <div class="modal" id="debtors-modal" role="dialog" aria-labelledby="debtors-modal-title" aria-hidden="true">
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-content enhanced-attendants-modal-content">
+            <div class="enhanced-attendants-modal-header">
+                <div class="attendants-header-content">
+                    <div class="attendants-header-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 8V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="attendants-header-text">
+                        <h2 id="debtors-modal-title">Outstanding Debts</h2>
+                        <p class="attendants-subtitle">Clients with outstanding payments</p>
+                    </div>
+                </div>
+                <button class="modal-close" id="debtors-modal-close" aria-label="Close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="enhanced-attendants-modal-body">
+                <div class="attendants-stats">
+                    <div class="attendants-stat-card">
+                        <div class="attendants-stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="attendants-stat-info">
+                            <div class="attendants-stat-value" id="total-debtors-count">0</div>
+                            <div class="attendants-stat-label">Total Debtors</div>
+                        </div>
+                    </div>
+                    <div class="attendants-stat-card">
+                        <div class="attendants-stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 1V23M17 5H9.5C8.11929 5 7 6.11929 7 7.5S8.11929 10 9.5 10H14.5C15.8807 10 17 11.1193 17 12.5S15.8807 15 14.5 15H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="attendants-stat-info">
+                            <div class="attendants-stat-value" id="total-outstanding-amount">GHS 0.00</div>
+                            <div class="attendants-stat-label">Total Outstanding</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="attendants-content">
+                    <div class="attendants-section-header">
+                        <h3 class="attendants-section-title">All Debtors</h3>
+                    </div>
+                    <div class="attendants-list" id="debtors-list">
+                        <!-- Debtors will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profile-modal" role="dialog" aria-labelledby="profile-modal-title" aria-hidden="true">
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-content enhanced-profile-modal-content">
+            <div class="modal-header enhanced-profile-modal-header">
+                <div class="profile-header-content">
+                    <div class="profile-header-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="profile-header-text">
+                        <h2 id="profile-modal-title">User Profile</h2>
+                        <p class="profile-subtitle">Manage your account information</p>
+                    </div>
+                </div>
+                <button class="modal-close" id="profile-modal-close" aria-label="Close profile modal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body enhanced-profile-modal-body">
+                <div class="enhanced-profile-content" id="profile-content">
+                    <!-- Profile Hero Section -->
+                    <div class="profile-hero">
+                        <div class="profile-avatar-section">
+                            <div class="profile-avatar-large" id="profile-avatar">
+                                <img id="profile-avatar-img" class="profile-avatar-img" style="display: none;" alt="Profile Picture">
+                                <svg id="profile-avatar-icon" width="100" height="100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <button class="profile-avatar-upload" id="profile-avatar-upload" title="Change profile picture">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M23 19C23 20.1046 22.1046 21 21 21H3C1.89543 21 1 20.1046 1 19V8C1 6.89543 1.89543 6 3 6H7L9 4H15L17 6H21C22.1046 6 23 6.89543 23 8V19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <input type="file" id="profile-picture-input" accept="image/*" style="display: none;">
+                                <div class="profile-status-indicator" id="profile-status-indicator">
+                                    <div class="status-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-info-section">
+                            <div class="profile-name-section">
+                                <h3 class="profile-name" id="profile-name">Manager</h3>
+                                <p class="profile-role" id="profile-role">Administrator</p>
+                                <div class="profile-contact-info">
+                                    <div class="contact-item">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span id="profile-email">manager@nobleking.com</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M22 16.92V19.92C22.0011 20.1985 21.9441 20.4742 21.8325 20.7293C21.7209 20.9845 21.5573 21.2136 21.3521 21.4019C21.1468 21.5901 20.9046 21.7335 20.6407 21.8227C20.3769 21.9119 20.0974 21.9451 19.82 21.92C16.7428 21.5856 13.787 20.5341 11.19 18.85C8.77382 17.3147 6.72533 15.2662 5.18999 12.85C3.49997 10.2412 2.44824 7.27099 2.11999 4.18C2.095 3.90347 2.12787 3.62476 2.21649 3.36162C2.30512 3.09849 2.44756 2.85669 2.63476 2.65162C2.82196 2.44655 3.0498 2.28271 3.30379 2.17052C3.55777 2.05833 3.83233 2.00026 4.10999 2H7.10999C7.59531 1.99522 8.06679 2.16708 8.43376 2.48353C8.80073 2.79999 9.03996 3.23945 9.10999 3.72C9.23662 4.68007 9.47144 5.62273 9.80999 6.53C9.94454 6.88792 9.97366 7.27691 9.89391 7.65088C9.81415 8.02485 9.62886 8.36811 9.35999 8.64L8.08999 9.91C9.51355 12.4135 11.5865 14.4864 14.09 15.91L15.36 14.64C15.6319 14.3711 15.9751 14.1858 16.3491 14.1061C16.7231 14.0263 17.1121 14.0555 17.47 14.19C18.3773 14.5286 19.3199 14.7634 20.28 14.89C20.7658 14.9595 21.2094 15.2032 21.5265 15.5775C21.8437 15.9518 22.0122 16.4296 22 16.92Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span id="profile-phone">+233123456789</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="profile-badges-section">
+                                <div class="profile-badges">
+                                    <span class="profile-badge" id="profile-account-badge">System Account</span>
+                                    <span class="profile-badge profile-badge-online" id="profile-online-badge">Online</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Profile Details -->
+                    <div class="profile-details">
+                        <div class="profile-section">
+                            <div class="profile-section-header">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <h4 class="profile-section-title">Account Information</h4>
+                            </div>
+                            <div class="profile-fields">
+                                <div class="profile-field">
+                                    <label class="profile-label">Username</label>
+                                    <span class="profile-value" id="profile-username">manager</span>
+                                </div>
+                                <div class="profile-field">
+                                    <label class="profile-label">Role</label>
+                                    <span class="profile-value profile-value-role" id="profile-user-role">Administrator</span>
+                                </div>
+                                <div class="profile-field">
+                                    <label class="profile-label">Account Type</label>
+                                    <span class="profile-value" id="profile-account-type">Default Account</span>
+                                </div>
+                                <div class="profile-field">
+                                    <label class="profile-label">Member Since</label>
+                                    <span class="profile-value" id="profile-created">System Default</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-section">
+                            <div class="profile-section-header">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <h4 class="profile-section-title">Session Information</h4>
+                            </div>
+                            <div class="profile-fields">
+                                <div class="profile-field">
+                                    <label class="profile-label">Login Time</label>
+                                    <span class="profile-value" id="profile-login-time">--</span>
+                                </div>
+                                <div class="profile-field">
+                                    <label class="profile-label">Last Activity</label>
+                                    <span class="profile-value profile-value-active" id="profile-last-activity">Active now</span>
+                                </div>
+                                <div class="profile-field">
+                                    <label class="profile-label">Session Duration</label>
+                                    <span class="profile-value" id="profile-session-duration">Calculating...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Profile Actions -->
+                    <div class="profile-actions">
+                        <button class="btn btn-secondary profile-action-btn" id="change-password-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="16" r="1" stroke="currentColor" stroke-width="2"/>
+                                <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Change Password
+                        </button>
+                        <button class="btn btn-danger profile-action-btn" id="delete-account-btn" style="display: none;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polyline points="3,6 5,6 21,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Delete Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div class="modal auth-modal" id="auth-modal" role="dialog" aria-labelledby="auth-modal-title" aria-modal="true">
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-content">
+                <div class="auth-header">
+                <div class="auth-logo" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                <h3 class="auth-title" id="auth-modal-title">Welcome Back</h3>
+                <p class="auth-subtitle">Sign in to your Noble King Enterprise account</p>
+                </div>
+                
+            <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+                <button class="auth-tab active" id="login-tab" role="tab" aria-selected="true" aria-controls="login-panel">
+                    Sign In
+                    </button>
+                <button class="auth-tab" id="register-tab" role="tab" aria-selected="false" aria-controls="register-panel">
+                    Register
+                    </button>
+                </div>
+
+                <!-- Login Form -->
+            <div class="auth-form" id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+                <form id="login-form" novalidate>
+                    <div class="auth-input-group">
+                        <input 
+                            id="login-email" 
+                            type="email" 
+                            class="auth-input" 
+                            placeholder=" " 
+                            autocomplete="email"
+                            required
+                            aria-describedby="login-email-help"
+                        >
+                        <label class="auth-label" for="login-email">Email Address</label>
+                        <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H2C1.45 2 1 2.45 1 3V13C1 13.55 1.45 14 2 14H14C14.55 14 15 13.55 15 13V3C15 2.45 14.55 2 14 2ZM14 13H2V4H14V13Z" fill="currentColor"/>
+                            <polyline points="2,4 8,8 14,4" stroke="currentColor" stroke-width="1" fill="none"/>
+                        </svg>
+                        <small id="login-email-help" class="sr-only">Enter your email address</small>
+                    </div>
+                    
+                    <div class="auth-input-group">
+                        <input 
+                            id="login-password" 
+                            type="password" 
+                            class="auth-input" 
+                            placeholder=" "
+                            autocomplete="current-password"
+                            required
+                            aria-describedby="login-password-help"
+                        >
+                        <label class="auth-label" for="login-password">Password</label>
+                        <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 7H11V5C11 2.24 8.76 0 6 0C3.24 0 1 2.24 1 5V7H0C-0.55 7 -1 7.45 -1 8V14C-1 14.55 -0.55 15 0 15H12C12.55 15 13 14.55 13 14V8C13 7.45 12.55 7 12 7ZM6 2C7.66 2 9 3.34 9 5V7H3V5C3 3.34 4.34 2 6 2Z" fill="currentColor"/>
+                        </svg>
+                        <button type="button" class="password-toggle" id="toggle-login-password" aria-label="Show password">
+                            <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.94 17.94C16.2 19.57 14.21 20.5 12 20.5C5 20.5 1 12.5 1 12.5C2.24 10.39 4.07 8.67 6.26 7.55M9.9 4.24C10.59 4.08 11.3 4 12 4C19 4 23 12 23 12C22.18 13.65 21.07 15.13 19.72 16.34M14.12 14.12C13.8 14.44 13.41 14.7 12.99 14.87C12.57 15.04 12.12 15.12 11.67 15.1C11.22 15.08 10.78 14.97 10.37 14.77C9.96 14.57 9.59 14.29 9.29 13.94C8.99 13.59 8.77 13.18 8.64 12.74C8.51 12.3 8.48 11.84 8.55 11.39C8.62 10.94 8.79 10.51 9.04 10.13C9.29 9.75 9.63 9.43 10.02 9.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <small id="login-password-help" class="sr-only">Enter your password</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-full" id="login-submit-btn">
+                        <span class="btn-text">Sign In</span>
+                        <div class="btn-spinner" style="display: none;"></div>
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <span style="color: var(--text-secondary, #666);">Don't have an account? </span>
+                        <button type="button" class="text-sm text-primary hover:text-primary-400 transition" id="switch-to-register" style="background: none; border: none; cursor: pointer; padding: 0; text-decoration: underline;">
+                            Create Account
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form" id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden style="max-height: calc(90vh - 250px); overflow-y: auto; padding-right: 0.5rem;">
+                <form id="register-form" novalidate style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <div class="auth-input-group">
+                        <input 
+                            id="register-full-name" 
+                            type="text" 
+                            class="auth-input" 
+                            placeholder=" "
+                            autocomplete="name"
+                            required
+                            aria-describedby="register-full-name-help"
+                        >
+                        <label class="auth-label" for="register-full-name">Full Name</label>
+                        <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 8C10.21 8 12 6.21 12 4C12 1.79 10.21 0 8 0C5.79 0 4 1.79 4 4C4 6.21 5.79 8 8 8ZM8 10C5.33 10 0 11.34 0 14V16H16V14C16 11.34 10.67 10 8 10Z" fill="currentColor"/>
+                        </svg>
+                        <small id="register-full-name-help" class="sr-only">Enter your full name</small>
+                    </div>
+                    
+                    <div class="auth-input-group">
+                        <input 
+                            id="register-email" 
+                            type="email" 
+                            class="auth-input" 
+                            placeholder=" " 
+                            autocomplete="email"
+                            required
+                            aria-describedby="register-email-help"
+                        >
+                        <label class="auth-label" for="register-email">Email</label>
+                        <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H2C1.45 2 1 2.45 1 3V13C1 13.55 1.45 14 2 14H14C14.55 14 15 13.55 15 13V3C15 2.45 14.55 2 14 2ZM14 13H2V4H14V13Z" fill="currentColor"/>
+                            <polyline points="2,4 8,8 14,4" stroke="currentColor" stroke-width="1" fill="none"/>
+                        </svg>
+                        <small id="register-email-help" class="sr-only">Enter your email</small>
+                    </div>
+                    
+                    <div class="auth-input-group">
+                        <input 
+                            id="register-password" 
+                            type="password" 
+                            class="auth-input" 
+                            placeholder=" "
+                            autocomplete="new-password"
+                            required
+                            aria-describedby="register-password-help"
+                        >
+                        <label class="auth-label" for="register-password">Password</label>
+                        <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 7H11V5C11 2.24 8.76 0 6 0C3.24 0 1 2.24 1 5V7H0C-0.55 7 -1 7.45 -1 8V14C-1 14.55 -0.55 15 0 15H12C12.55 15 13 14.55 13 14V8C13 7.45 12.55 7 12 7ZM6 2C7.66 2 9 3.34 9 5V7H3V5C3 3.34 4.34 2 6 2Z" fill="currentColor"/>
+                        </svg>
+                        <button type="button" class="password-toggle" id="toggle-register-password" aria-label="Show password">
+                            <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.94 17.94C16.2 19.57 14.21 20.5 12 20.5C5 20.5 1 12.5 1 12.5C2.24 10.39 4.07 8.67 6.26 7.55M9.9 4.24C10.59 4.08 11.3 4 12 4C19 4 23 12 23 12C22.18 13.65 21.07 15.13 19.72 16.34M14.12 14.12C13.8 14.44 13.41 14.7 12.99 14.87C12.57 15.04 12.12 15.12 11.67 15.1C11.22 15.08 10.78 14.97 10.37 14.77C9.96 14.57 9.59 14.29 9.29 13.94C8.99 13.59 8.77 13.18 8.64 12.74C8.51 12.3 8.48 11.84 8.55 11.39C8.62 10.94 8.79 10.51 9.04 10.13C9.29 9.75 9.63 9.43 10.02 9.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <small id="register-password-help" class="sr-only">Create a secure password</small>
+                    </div>
+                    
+                    <div class="auth-input-group">
+                        <input 
+                            id="register-confirm-password" 
+                            type="password" 
+                            class="auth-input" 
+                            placeholder=" "
+                            autocomplete="new-password"
+                            required
+                            aria-describedby="register-confirm-password-help"
+                        >
+                        <label class="auth-label" for="register-confirm-password">Confirm Password</label>
+                        <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 7H11V5C11 2.24 8.76 0 6 0C3.24 0 1 2.24 1 5V7H0C-0.55 7 -1 7.45 -1 8V14C-1 14.55 -0.55 15 0 15H12C12.55 15 13 14.55 13 14V8C13 7.45 12.55 7 12 7ZM6 2C7.66 2 9 3.34 9 5V7H3V5C3 3.34 4.34 2 6 2Z" fill="currentColor"/>
+                        </svg>
+                        <button type="button" class="password-toggle" id="toggle-register-confirm-password" aria-label="Show password">
+                            <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.94 17.94C16.2 19.57 14.21 20.5 12 20.5C5 20.5 1 12.5 1 12.5C2.24 10.39 4.07 8.67 6.26 7.55M9.9 4.24C10.59 4.08 11.3 4 12 4C19 4 23 12 23 12C22.18 13.65 21.07 15.13 19.72 16.34M14.12 14.12C13.8 14.44 13.41 14.7 12.99 14.87C12.57 15.04 12.12 15.12 11.67 15.1C11.22 15.08 10.78 14.97 10.37 14.77C9.96 14.57 9.59 14.29 9.29 13.94C8.99 13.59 8.77 13.18 8.64 12.74C8.51 12.3 8.48 11.84 8.55 11.39C8.62 10.94 8.79 10.51 9.04 10.13C9.29 9.75 9.63 9.43 10.02 9.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <small id="register-confirm-password-help" class="sr-only">Confirm your password</small>
+                    </div>
+                    
+                    <div class="auth-input-group">
+                        <select 
+                            id="register-role" 
+                            class="auth-input" 
+                            required
+                            aria-describedby="register-role-help"
+                        >
+                            <option value="">Select your role</option>
+                            <option value="manager">👨‍💼 Manager - Full Access</option>
+                            <option value="attendant">👨‍💻 Shop Attendant - Sales Only</option>
+                        </select>
+                        <label class="auth-label" for="register-role">Role</label>
+                        <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 8C10.21 8 12 6.21 12 4C12 1.79 10.21 0 8 0C5.79 0 4 1.79 4 4C4 6.21 5.79 8 8 8ZM8 10C5.33 10 0 11.34 0 14V16H16V14C16 11.34 10.67 10 8 10Z" fill="currentColor"/>
+                        </svg>
+                        <small id="register-role-help" class="sr-only">Select your role in the organization</small>
+                    </div>
+                
+                    <button type="submit" class="btn btn-primary w-full" id="register-submit-btn" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+                        <span class="btn-text">Create Account</span>
+                        <div class="btn-spinner" style="display: none;"></div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Error Display -->
+            <div id="auth-error" class="auth-error" hidden role="alert" aria-live="assertive"></div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal (Local Accounts) -->
+    <div class="modal" id="forgot-password-modal" role="dialog" aria-labelledby="forgot-password-title" hidden>
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-content fp-modal">
+            <div class="modal-header fp-header">
+                <div class="fp-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 15V12M12 8H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="fp-titles">
+                    <h3 id="forgot-password-title">Reset your password</h3>
+                    <p class="fp-subtitle">We’ll send a 6‑digit code to your email</p>
+                </div>
+                <button class="modal-close" id="forgot-modal-close" aria-label="Close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="forgot-password-form" class="auth-form" autocomplete="off">
+                    <div class="auth-input-group">
+                        <input id="fp-identifier" type="text" class="auth-input" placeholder=" " autocomplete="email" aria-describedby="fp-identifier-help">
+                        <label class="auth-label" for="fp-identifier">Email</label>
+                        <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H2C1.45 2 1 2.45 1 3V13C1 13.55 1.45 14 2 14H14C14.55 14 15 13.55 15 13V3C15 2.45 14.55 2 14 2ZM14 13H2V4H14V13Z" fill="currentColor"/>
+                            <polyline points="2,4 8,8 14,4" stroke="currentColor" stroke-width="1" fill="none"/>
+                        </svg>
+                        <small id="fp-identifier-help" class="sr-only">Enter your email</small>
+                    </div>
+                    <div class="flex gap-3">
+                        <button type="button" class="btn btn-secondary" id="fp-send-code-btn">Send Code</button>
+                        <button type="button" class="btn btn-sm btn-secondary" id="fp-resend-link" disabled hidden>Resend in 30s</button>
+                    </div>
+
+                    <div id="fp-code-section" style="display:none; margin-top: var(--space-4);">
+                        <div class="fp-help-text" id="fp-destination-text"></div>
+                        <div class="auth-input-group">
+                            <input id="fp-code" type="text" class="auth-input" placeholder=" " inputmode="numeric" autocomplete="one-time-code" aria-describedby="fp-code-help">
+                            <label class="auth-label" for="fp-code">Verification Code</label>
+                            <small id="fp-code-help" class="sr-only">Enter the 6-digit code</small>
+                        </div>
+                        <div class="auth-input-group">
+                            <input id="fp-new-password" type="password" class="auth-input" placeholder=" " aria-describedby="fp-new-password-help">
+                            <label class="auth-label" for="fp-new-password">New Password</label>
+                            <small id="fp-new-password-help" class="sr-only">Enter a new password</small>
+                        </div>
+                        <div class="fp-demo-code" id="fp-demo-code" hidden></div>
+                        <div class="flex gap-3">
+                            <button type="button" class="btn btn-primary" id="fp-verify-reset-btn">Verify & Reset</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    
+    <!-- Page Load Animation -->
+    <script>
+        // Hide page loader when everything is loaded
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const loader = document.getElementById('page-loader');
+                if (loader) {
+                    loader.classList.add('hidden');
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                    }, 500);
+                }
+            }, 800); // Show loader for at least 800ms for smooth experience
+        });
+
+        // Add scroll effect to header
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (header) {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // Focus management for accessibility
+        document.addEventListener('DOMContentLoaded', function() {
+            // Focus first input when forms are shown
+            const nameInput = document.getElementById('product-name');
+            if (nameInput && !document.getElementById('main-content').hidden) {
+                nameInput.focus();
+            }
+        });
+    </script>
+</body>
+</html>
